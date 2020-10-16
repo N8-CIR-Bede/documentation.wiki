@@ -217,7 +217,7 @@ The main supported MPI on the system is OpenMPI.
 
 ### IBM PowerAI and Watson Machine Learning Community Edition (wmlce)
 
-IBM have done a lot of work to port common Machine Learning tools to the POWER9 system, and to take advantage of the GPUs abililty to directory access main system memory on the POWER9 architecture using its "Large Model Support".
+IBM have done a lot of work to port common Machine Learning tools to the POWER9 system, and to take advantage of the GPUs abililty to directly access main system memory on the POWER9 architecture using its "Large Model Support".
 
 This has been packaged up into what is variously known as IBM Watson Machine Learning Community Edition (wmlce) or the catchier name PowerAI.
 
