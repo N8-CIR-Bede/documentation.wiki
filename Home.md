@@ -213,5 +213,33 @@ echo "end of job"
 
 ### MPI
 
-### Watson Machine Learning Community Edition (wmlce)
+The main supported MPI on the system is OpenMPI.
 
+### IBM PowerAI and Watson Machine Learning Community Edition (wmlce)
+
+IBM have done a lot of work to port common Machine Learning tools to the POWER9 system, and to take advantage of the GPUs abililty to durectory access main system memory on the POWER9 architecture.
+
+This has been packaged up into what is variously known as IBM Watson Machine Learning Community Edition (wmlce) or the catchier name PowerAI.
+
+Documentation on wmlce can be found here: https://www.ibm.com/support/pages/get-started-ibm-wml-ce
+
+Installation is via the anaconda package management tool. First install anaconda:
+```
+cd /projects/<project>
+
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-ppc64le.sh
+sh Miniconda3-latest-Linux-ppc64le.sh
+conda update conda
+conda config --set channel_priority strict
+conda config --prepend channels https://public.dhe.ibm.com/ibmdl/export/pub/software/server/ibm-ai/conda/
+conda create --name wmlce
+```
+
+Then login again and install wmlce (GPU version by default - substitute `powerai-cpu` for `powerai` for the CPU version):
+```
+conda activate wmlce
+
+conda install powerai ipython
+```
+
+Running `ipython` on the login node will allow you to experiment with this feature using an interactive copy of Python and the GPUs on the login node. Demanding work should be packaged into a job and launched with the `python` command.
