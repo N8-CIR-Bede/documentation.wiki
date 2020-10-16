@@ -11,8 +11,8 @@ The system is based around the IBM POWER9 CPU and NVIDIA Tesla GPUs. Connectivit
 
 Together with IBM's software engineering, the POWER9 architecture is uniquely positioned for:
 
-* large memory GPU use, as the GPUs are able to access main system memory via POWER9's large model feature.
-* multi node GPU use, via IBM's Distributed Deep Learning (DDL) software.
+* Large memory GPU use, as the GPUs are able to access main system memory via POWER9's large model feature.
+* Multi node GPU use, via IBM's Distributed Deep Learning (DDL) software.
 
 There are:
 
@@ -48,8 +48,8 @@ Bede is running Red Hat Enterprise Linux 7 and access to its computational resou
 Access to the machine is based around projects:
 
 * To register a new project:
-  * Principle Investigators at an N8 institution should see the advice <here>
-  * Principle Investigators at other institutions should see the advice <here>
+  * Principle Investigators at an N8 institution should see the advice &lt;here&gt;
+  * Principle Investigators at other institutions should see the advice &lt;here&gt;
 
 * To create an account to use the system:
   * Identify an existing project, or register a new one.
@@ -58,7 +58,7 @@ Access to the machine is based around projects:
 
 ### Login
 
-Bede offers an SSH service running on host bede.dur.ac.uk (which fronts the two login nodes, login1.bede.dur.ac.uk and login2.bede.dur.ac.uk). SSH should be used for all interaction with the machine (including shell access and file transfer).
+Bede offers an SSH service running on host `bede.dur.ac.uk` (which fronts the two login nodes, `login1.bede.dur.ac.uk` and `login2.bede.dur.ac.uk`). SSH should be used for all interaction with the machine (including shell access and file transfer).
 
 The login nodes are shared between all users of the service and therefore should only be used for light interactive work, for example: downloading and compiling software, editing files, preparing jobs and examining job output. Short test runs using their CPUs and GPUs are also acceptable.
 
@@ -69,12 +69,12 @@ Most of the computational power of the system is accessed through the batch sche
 
 Each project has access to the following shared storage:
 
-* Project home directory (/projects/<project>)
+* Project home directory (`/projects/<project>`)
   * Intended for project files to be backed up (note: backups not currently in place)
   * Modest performance
   * A default quota of 20GB
 
-* Project Lustre directory (/nobackup/projects/<project>)
+* Project Lustre directory (`/nobackup/projects/<project>`)
   * Intended for bulk project files not requiring backup
   * Fast performance
   * No quota limitations
@@ -83,14 +83,14 @@ By default, files created within a project area are readable and writable by all
 
 In addition, each user has:
 
-* Home directory (/users/<user>)
+* Home directory (`/users/<user>`)
   * Intended for per-user configuration files.
   * Modest performance
   * A default quota of 20GB
 
 Please note that, as access to Bede is driven by project use, no personal data should be stored on the system.
 
-Current utilisation of a user's home directory can be found by running the "quota" command. Unfortunately, there is currently no equivalent for the project areas: please use "du -sh /projects/<project>" for now.
+Current utilisation of a user's home directory can be found by running the `quota` command. Unfortunately, there is currently no equivalent for the project areas: please use `du -sh /projects/<project>` for now.
 
 
 ### Running Jobs
