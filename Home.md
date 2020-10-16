@@ -223,9 +223,9 @@ This has been packaged up into what is variously known as IBM Watson Machine Lea
 
 Documentation on wmlce can be found here: https://www.ibm.com/support/pages/get-started-ibm-wml-ce
 
-Installation is via the anaconda package management tool. First install anaconda:
+Installation is via the anaconda package management tool. First install anaconda (can be quite large - so using the /nobackup area):
 ```
-cd /projects/<project>
+cd /nobackup/projects/<project>
 
 wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-ppc64le.sh
 sh Miniconda3-latest-Linux-ppc64le.sh
