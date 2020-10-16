@@ -215,6 +215,10 @@ echo "end of job"
 
 The main supported MPI on the system is OpenMPI.
 
+### GCC
+
+Please note that the default GCC provided by Red Hat Enterprise Linux 7 (4.8.5) is quite old and will not optimise for the POWER9 processor. Either use POWER8 tuning options or use a later compiler.
+
 ### IBM PowerAI and Watson Machine Learning Community Edition (wmlce)
 
 IBM have done a lot of work to port common Machine Learning tools to the POWER9 system, and to take advantage of the GPUs abililty to directly access main system memory on the POWER9 architecture using its "Large Model Support".
