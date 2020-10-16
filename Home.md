@@ -242,3 +242,5 @@ conda install powerai ipython
 ```
 
 Running `ipython` on the login node will then allow you to experiment with this feature using an interactive copy of Python and the GPUs on the login node. Demanding work should be packaged into a job and launched with the `python` command.
+
+If a single node with 4 GPUs and 512GB RAM isn't enough, the Distributed Deep Learning feature of PowerAI should allow you to write code that can take advantage of multiple nodes.
