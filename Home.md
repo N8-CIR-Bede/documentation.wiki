@@ -238,8 +238,7 @@ conda create --name wmlce
 Then login again and install wmlce (GPU version by default - substitute `powerai-cpu` for `powerai` for the CPU version):
 ```
 conda activate wmlce
-
 conda install powerai ipython
 ```
 
-Running `ipython` on the login node will allow you to experiment with this feature using an interactive copy of Python and the GPUs on the login node. Demanding work should be packaged into a job and launched with the `python` command.
+Running `ipython` on the login node will then allow you to experiment with this feature using an interactive copy of Python and the GPUs on the login node. Demanding work should be packaged into a job and launched with the `python` command.
