@@ -211,6 +211,16 @@ echo "end of job"
 
 ## Software
 
+### Environments
+
+There are a number of conflicting software environments being tested on Bede. There are:
+
+* The original OCF-provided module set (currently the default).
+* Easybuild: experimenting with chaining multiple easybuild installations so that there can be a central, institutional, project, user installs. To switch to this, execute: `echo easybuild > ~/.application_environment` and then login again.
+* Spack: experimenting with chaining multiple spack installations so that there can be a central, institutional, project, user installs. To try this, execute: `module load spack/central`
+* Builder: a polaris-style collection of modules, where libraries auto-select the most appropriate flavour based on other modules loaded. To try this, execute: `echo builder > ~/.application_environment` and then login again.
+
+
 ### MPI
 
 The main supported MPI on the system is OpenMPI.
