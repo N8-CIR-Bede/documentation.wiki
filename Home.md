@@ -225,6 +225,10 @@ There are a number of conflicting software environments being tested on Bede. Th
 
 The main supported MPI on the system is OpenMPI.
 
+For access to a cuda-enabled MPI:
+* Easybuild environment: `module load OpenMPI/3.1.4-gcccuda-2019b`
+* Builder environment: `module load gcc cuda openmpi`
+
 ### GCC
 
 Please note that the default GCC provided by Red Hat Enterprise Linux 7 (4.8.5) is quite old and will not optimise for the POWER9 processor. Either use POWER8 tuning options or use a later compiler.
