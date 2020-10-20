@@ -4,6 +4,8 @@ Bede is a supercomputer, otherwise known as an HPC systems, run by the N8 group 
 
 The system has a specialist architecture, optimised for large memory problems on GPUs and for multi-node multi-gpu programs. This has a range of applications in Machine Learning and Imaging.
 
+Feel free to add items of concern to the Github issues section.
+
 
 Please note that the system is still under active development, and so some functionality may temporarily break.
 
