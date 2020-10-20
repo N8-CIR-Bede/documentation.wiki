@@ -5,6 +5,8 @@ Bede is a supercomputer, otherwise known as an HPC systems, run by the N8 group 
 The system has a specialist architecture, optimised for large memory problems on GPUs and for multi-node multi-gpu programs. This has a range of applications in Machine Learning and Imaging.
 
 
+Please note that the system is still under active development, and so some functionality may temporarily break.
+
 ## Hardware
 
 The system is based around the IBM POWER9 CPU and NVIDIA Tesla GPUs. Connectivity within a node is optimised by both the CPUs and GPUs being connected to an NVIDIA NVLink 2.0 bus, and outside of a node by a dual-rail Mellanox EDR InfiniBand interconnect allowing GPUDirect RDMA communications (direct memory transfers to/from GPU memory).
@@ -215,7 +217,7 @@ echo "end of job"
 
 There are a number of conflicting software environments being tested on Bede. There are:
 
-* The original OCF-provided module set (currently the default).
+* The original OCF-provided module set (currently the default, and not recommended).
 * Easybuild: experimenting with chaining multiple easybuild installations so that there can be a central, institutional, project, user installs. To switch to this, execute: `echo easybuild > ~/.application_environment` and then login again.
 * Spack: experimenting with chaining multiple spack installations so that there can be a central, institutional, project, user installs. To try this, execute: `module load spack/central`
 * Builder: a polaris-style collection of modules, where libraries auto-select the most appropriate flavour based on other modules loaded. To try this, execute: `echo builder > ~/.application_environment` and then login again.
