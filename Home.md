@@ -220,6 +220,82 @@ There are a number of conflicting software environments being tested on Bede. Th
 * Spack: experimenting with chaining multiple spack installations so that there can be a central, institutional, project, user installs. To try this, execute: `module load spack/central`
 * Builder: a polaris-style collection of modules, where libraries auto-select the most appropriate flavour based on other modules loaded. To try this, execute: `echo builder > ~/.application_environment` and then login again.
 
+In each case, but most usefully for Easybuild and Spack, the opportunity arises for projects and users to have their own installation which supplements the central one. In this way, the centre can concentrate on providing core software of general use and allows projects and users to concentrate on specialist software elements that support their work.
+
+To do this:
+
+#### Easybuild
+
+The central Easybuild modules are available when a user executes the following command and then logs in again:
+```
+echo easybuild > ~/.application_environment
+```
+
+A user can create their own Easybuild installation to supplement (or override) the packages provided by the central install by:
+```
+echo 'export EASYBUILD_INSTALLPATH=$HOME/eb' >> ~/.bash_profile
+echo 'export EASYBUILD_BUILDPATH=/tmp' >> ~/.bash_profile
+echo 'export EASYBUILD_MODULES_TOOL=Lmod' >> ~/.bash_profile
+echo 'export MODULEPATH=$HOME/eb/modules/all:$MODULEPATH' >> ~/.bash_profile
+```
+
+Login again, and then:
+```
+wget https://raw.githubusercontent.com/easybuilders/easybuild-framework/develop/easybuild/scripts/bootstrap_eb.py
+python bootstrap_eb.py $EASYBUILD_INSTALLPATH
+```
+
+Verify install by checking sensible output from:
+```
+module avail   # should show an EasyBuild module under user's home directory
+module load EasyBuild
+which eb       # should show a path under the user's home directory
+```
+
+Software can now be installed into the new Easybuild area using `eb <package>`
+
+Project Easybuild installations can be created using a similar method. In this case, a central module to add the project's modules to a user's environment is helpful, and can be done on request.
+
+
+#### Spack
+
+The central Spack software is available when a user executes the following command:
+```
+module load spack
+```
+
+A user can create their own Spack installation to supplement (or override) the packages provided by the central install by:
+```
+git clone https://github.com/spack/spack.git $HOME/spack
+export SPACK_ROOT=$HOME/spack
+source $SPACK_ROOT/share/spack/setup-env.sh
+
+cat > $SPACK_ROOT/etc/spack/upstreams.yaml <<EOF
+upstreams:
+  spack-central:
+    install_tree: /opt/software/spack/opt/spack
+    modules:
+      tcl: /opt/software/spack/share/spack/modules
+EOF
+```
+
+Then finding and adding the compilers from the central install with:
+```
+spack find gcc
+
+spack load gcc@8.4.0
+spack compiler find
+spack unload gcc@8.4.0
+
+spack load gcc@10.2.0
+spack compiler find
+spack unload gcc@10.2.0
+```
+
+Software can now be installed into the new Spack area using `spack install <package>`
+
+Project Spack installations can be created using a similar method. In this case, a central module to add the project's spack installation to a user's environment is helpful, and can be done on request.
+
 
 ### MPI
 
