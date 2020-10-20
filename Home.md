@@ -240,6 +240,7 @@ A user can create their own Easybuild installation to supplement (or override) t
 echo 'export EASYBUILD_INSTALLPATH=$HOME/eb' >> ~/.bash_profile
 echo 'export EASYBUILD_BUILDPATH=/tmp' >> ~/.bash_profile
 echo 'export EASYBUILD_MODULES_TOOL=Lmod' >> ~/.bash_profile
+echo 'export EASYBUILD_PARALLEL=8' >> ~/.bash_profile
 echo 'export MODULEPATH=$HOME/eb/modules/all:$MODULEPATH' >> ~/.bash_profile
 ```
 
