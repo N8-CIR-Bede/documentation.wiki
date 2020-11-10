@@ -1,6 +1,6 @@
 # Bede
 
-Bede is a supercomputer, otherwise known as an HPC system, run by the N8 group of research intensive universities in the north of England, on behalf of EPSRC, and hosted at Durham University.
+Bede is a supercomputer (otherwise known as an HPC system) run by the N8 group of research intensive universities in the north of England, on behalf of EPSRC, and hosted at Durham University.
 
 The system has a specialist architecture, optimised for large memory problems on GPUs and for multi-node multi-gpu programs. This has a range of applications in Machine Learning and Imaging.
 
