@@ -217,7 +217,7 @@ echo "end of job"
 
 ### Environments
 
-The default software environment on Bede is called "builder". This uses the "modules" system normally used on HPC systems, but provides a system of intelligent modules. To see a list of what is available, executing the command `module avail`.
+The default software environment on Bede is called "builder". This uses the modules system normally used on HPC systems, but provides a system of intelligent modules. To see a list of what is available, executing the command `module avail`.
 
 In this scheme, modules providing access to compilers and libraries examine what other modules are also loaded, making the most appropriate copy (or "flavour") of the software available. This minimises the problem of knowing what modules to choose.
 
