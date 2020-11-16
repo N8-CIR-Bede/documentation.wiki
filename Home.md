@@ -38,7 +38,7 @@ There are:
   * 4x Tesla T4 16G PCIe
   * 1x Mellanox EDR (100Gbit/s) InfiniBand port
 
-The Mellanox EDR InfiniBand interconnect is organised in a 2:1 block fat tree topology. GPUDirect RDMA transfers are supported on the 32 "gpu" nodes only.
+The Mellanox EDR InfiniBand interconnect is organised in a 2:1 block fat tree topology. GPUDirect RDMA transfers are supported on the 32 "gpu" nodes only, as this requires an InfiniBand port per POWER9 CPU socket.
 
 Storage is provided by a 2PB Lustre filesystem capable of reaching 10GB/s read or write performance, supplemented by an NFS service providing modest home and project directory needs.
 
@@ -217,18 +217,92 @@ echo "end of job"
 
 ### Environments
 
-There are a number of conflicting software environments being tested on Bede. There are:
+The default software environment on Bede is called "builder". This uses the "modules" system normally used on HPC systems, but provides a system of intelligent modules. To see a list of what is available, executing the command `module avail`.
 
-* The original OCF-provided module set (currently the default, and not recommended).
-* Easybuild: experimenting with chaining multiple easybuild installations so that there can be a central, institutional, project, user installs. To switch to this, execute: `echo easybuild > ~/.application_environment` and then login again.
-* Spack: experimenting with chaining multiple spack installations so that there can be a central, institutional, project, user installs. To try this, execute: `module load spack/central`
-* Builder: a polaris-style collection of modules, where libraries auto-select the most appropriate flavour based on other modules loaded. To try this, execute: `echo builder > ~/.application_environment` and then login again.
+In this scheme, modules providing access to compilers and libraries examine what other modules are also loaded, making the most appropriate copy (or "flavour") of the software available. This minimises the problem of knowing what modules to choose.
 
-In each case, but most usefully for Easybuild and Spack, the opportunity arises for projects and users to have their own installation which supplements the central one. In this way, the centre can concentrate on providing core software of general use and allows projects and users to concentrate on specialist software elements that support their work.
+For example, the following command gives you access to a copy of FFTW 3.3.8 that has been built against GCC 8.4.0:
+```
+$ module load gcc/8.4.0 fftw/3.3.8
+$ which fftw-wisdom
+/opt/software/builder/developers/libraries/fftw/3.3.8/1/gcc-8.4.0/bin/fftw-wisdom
+```
 
-To do this:
+If you then load an MPI library, your environment will be automatically updated to point at a copy of FFTW 3.3.8 that has been built against GCC 8.4.0 and OpenMPI 4.0.5:
+```
+$ module load openmpi/4.0.5
+$ which fftw-wisdom
+/opt/software/builder/developers/libraries/fftw/3.3.8/1/gcc-8.4.0-openmpi-4.0.5/bin/fftw-wisdom
+```
+
+Similarly, if you then load CUDA, the MPI library will be replaced by one built against it:
+```
+$ which mpirun
+/opt/software/builder/developers/libraries/openmpi/4.0.5/1/gcc-8.4.0/bin/mpirun
+$ module load cuda/10.2.89
+$ which mpirun
+/opt/software/builder/developers/libraries/openmpi/4.0.5/1/gcc-8.4.0-cuda-10.2.89/bin/mpirun
+```
+
+Logs of these software builds can be found under `/opt/software/builder/logs/`.
+
+
+Software can be built on top of these modules in the following ways:
+
+* Traditional - loading appropriate modules, manually unpacking, configuring, building and installing the new software (e.g. `./configure; make; make install`)
+* [Spack](https://spack.readthedocs.io/) - automated method of installing software. Spack will automatically find the multiple flavours (or variants, in spack-speak) of libraries provided by builder, minimising the number of packages needing to be built.
+
+
+With Builder and Spack, the opportunity arises for a project to inherit and supplement software, and for users to then inherit and supplement that in turn. In this way, the centre can concentrate on providing core software of general use and allows projects and users to concentrate on specialist software elements that support their work.
+
+In addition, there are two other types of software environment on Bede, which are not currently recommended:
+
+* The vendor-supplied set of modules that originally came with the machine. To use these, execute: `echo ocf > ~/.application_environment` and then login again.
+* Easybuild - an automated method of installing software, rival to Spack. To use this, execute: `echo builder > ~/.application_environment` and then login again.
+
+In both cases, executing `rm ~/.application_environment` and login again will return you to the default software environment.
+
+
+#### Spack
+
+Spack can be used to extend the installed software on the system, without requiring specialist knowledge on how to build particular pieces of software. Documentation for the project is here: https://spack.readthedocs.io/
+
+To install spack, execute the following and then login again:
+```
+$ git clone https://github.com/spack/spack.git $HOME/spack
+
+$ echo 'export SPACK_ROOT=$HOME/spack' >> ~/.bash_profile
+$ echo 'source $SPACK_ROOT/share/spack/setup-env.sh' >> ~/.bash_profile
+```
+
+Example usage, installing an MPI aware, GPU version of gromacs and than loading it into your environment to use (once built, execute `spack load gromacs` before using):
+```
+$ spack install gromacs +mpi +cuda
+```
+
+Other useful spack commands:
+* `spack find` - show what packages have been installed
+* `spack list` - show what packages spack knows how to build
+* `spack compilers` - show what compilers spack can use
+
+
+If a project wishes to create a spack installation, for example under `/projects/<project>/spack` and you would like an easy way for your users to add it to their environment, please contact us and we can make a module.
+
+If you are a user who wishes to supplement your project's spack installation, follow the installation instructions above and then tell it where your project's copy of spack is:
+```
+cat > $SPACK_ROOT/etc/spack/upstreams.yaml <<EOF
+upstreams:
+  spack-central:
+    install_tree: /projects/<project>/spack
+    modules:
+      tcl: /projects/<project>/spack/share/spack/modules
+EOF
+```
+
 
 #### Easybuild
+
+Not currently recommended.
 
 The central Easybuild modules are available when a user executes the following command and then logs in again:
 ```
@@ -262,64 +336,18 @@ Software can now be installed into the new Easybuild area using `eb <package>`
 Project Easybuild installations can be created using a similar method. In this case, a central module to add the project's modules to a user's environment is helpful, and can be done on request.
 
 
-#### Spack
-
-The central Spack software is available when a user executes the following command:
-```
-module load spack
-```
-
-A user can create their own Spack installation to supplement (or override) the packages provided by the central install by:
-```
-git clone https://github.com/spack/spack.git $HOME/spack
-export SPACK_ROOT=$HOME/spack
-source $SPACK_ROOT/share/spack/setup-env.sh
-
-cat > $SPACK_ROOT/etc/spack/upstreams.yaml <<EOF
-upstreams:
-  spack-central:
-    install_tree: /opt/software/spack/opt/spack
-    modules:
-      tcl: /opt/software/spack/share/spack/modules
-EOF
-```
-
-Then finding and adding the compilers from the central install with:
-```
-spack find gcc
-
-spack load gcc@8.4.0
-spack compiler find
-spack unload gcc@8.4.0
-
-spack load gcc@10.2.0
-spack compiler find
-spack unload gcc@10.2.0
-```
-
-Software can now be installed into the new Spack area using `spack install <package>`
-
-Project Spack installations can be created using a similar method. In this case, a central module to add the project's spack installation to a user's environment is helpful, and can be done on request.
-
-
 ### MPI
 
 The main supported MPI on the system is OpenMPI.
 
-For access to a cuda-enabled MPI:
-* Easybuild environment: `module load OpenMPI/3.1.4-gcccuda-2019b`
-* Builder environment: `module load gcc cuda openmpi`
+For access to a cuda-enabled MPI: `module load gcc cuda openmpi`
 
 ### GCC
 
-Please note that the default GCC provided by Red Hat Enterprise Linux 7 (4.8.5) is quite old and will not optimise for the POWER9 processor. Either use POWER8 tuning options or use a later compiler.
+Please note that the default GCC provided by Red Hat Enterprise Linux 7 (4.8.5) is quite old, will not optimise for the POWER9 processor (either use POWER8 tuning options or use a later compiler), and does not have CUDA/GPU offload support compiled in.
 
-If you require a copy of GCC compiled with CUDA offload support, once can be found in the `builder` software environment:
+The copies of GCC available as modules have been compiled with CUDA offload support:
 ```
-echo builder > ~/.application_environment
-
-(login again)
-
 module load gcc/10.2.0
 ```
 
