@@ -219,7 +219,7 @@ echo "end of job"
 
 The default software environment on Bede is called "builder". This uses the modules system normally used on HPC systems, but provides a system of intelligent modules. To see a list of what is available, executing the command `module avail`.
 
-In this scheme, modules providing access to compilers and libraries examine what other modules are also loaded, making the most appropriate copy (or "flavour") of the software available. This minimises the problem of knowing what modules to choose.
+In this scheme, modules providing access to compilers and libraries examine other modules that are also loaded and make the most appropriate copy (or "flavour") of the software available. This minimises the problem of knowing what modules to choose whilst providing access to all the combinations of how a library can be built.
 
 For example, the following command gives you access to a copy of FFTW 3.3.8 that has been built against GCC 8.4.0:
 ```
@@ -244,7 +244,7 @@ $ which mpirun
 /opt/software/builder/developers/libraries/openmpi/4.0.5/1/gcc-8.4.0-cuda-10.2.89/bin/mpirun
 ```
 
-Logs of these software builds can be found under `/opt/software/builder/logs/`.
+Logs of these builds can be found under `/opt/software/builder/logs/`.
 
 
 Software can be built on top of these modules in the following ways:
@@ -253,7 +253,7 @@ Software can be built on top of these modules in the following ways:
 * [Spack](https://spack.readthedocs.io/) - automated method of installing software. Spack will automatically find the multiple flavours (or variants, in spack-speak) of libraries provided by builder, minimising the number of packages needing to be built.
 
 
-With Builder and Spack, the opportunity arises for a project to inherit and supplement software, and for users to then inherit and supplement that in turn. In this way, the centre can concentrate on providing core software of general use and allows projects and users to concentrate on specialist software elements that support their work.
+With Builder and Spack, the opportunity arises for a project to inherit and supplement software, and for users to then inherit and supplement that in turn. In this way, the centre can concentrate on providing core software of general use and allow projects and users to concentrate on specialist software elements that support their work.
 
 In addition, there are two other types of software environment on Bede, which are not currently recommended:
 
@@ -284,6 +284,8 @@ Other useful spack commands:
 * `spack find` - show what packages have been installed
 * `spack list` - show what packages spack knows how to build
 * `spack compilers` - show what compilers spack can use
+* `spack info <package>` - details about a package, and the different ways it can be built
+* `spack spec <package>` - what pieces of software a package depends on
 
 
 If a project wishes to create a spack installation, for example under `/projects/<project>/spack` and you would like an easy way for your users to add it to their environment, please contact us and we can make a module.
@@ -344,7 +346,7 @@ For access to a cuda-enabled MPI: `module load gcc cuda openmpi`
 
 ### GCC
 
-Please note that the default GCC provided by Red Hat Enterprise Linux 7 (4.8.5) is quite old, will not optimise for the POWER9 processor (either use POWER8 tuning options or use a later compiler), and does not have CUDA/GPU offload support compiled in.
+Note that the default GCC provided by Red Hat Enterprise Linux 7 (4.8.5) is quite old, will not optimise for the POWER9 processor (either use POWER8 tuning options or use a later compiler), and does not have CUDA/GPU offload support compiled in. The module `gcc/native` has been provided to point to this copy of GCC.
 
 The copies of GCC available as modules have been compiled with CUDA offload support:
 ```
